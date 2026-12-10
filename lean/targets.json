@@ -24,6 +24,30 @@
           "value": "已知宽度 $4$ 至 $33$ 的计数后，该递推式确定所有宽度至少为 $34$ 的计数。"
         }
       },
+      "review": {
+        "boundary_cases": "The OEIS sequence starts at width one and the asserted identity starts at width thirty-four. The first recurrence uses widths four through thirty-four.",
+        "correspondence": {
+          "conclusion": "Each asserted count equals the signed sum of the preceding thirty counts over the integers, with all coefficients in their source lag order.",
+          "correspondence": "The map from a natural t to width t + 34 covers exactly the range in OEIS. The left count, all thirty lags, and the integer signs agree with the Lean target.",
+          "definitions": "The count filters finite arrays using exactly two equal-color HDA bonds and the row-major smaller-color rule, as in the pinned original sequence archive.",
+          "hypotheses": "Width is an arbitrary integer at least thirty-four. Both endpoints of every horizontal or diagonal bond lie inside the array.",
+          "reviewer": "site-review-GsA1GirfKonAS3xKqr23pr_FKmjrQ_gzGHa4hoaVx_8",
+          "scope": "The claim is the displayed two-defect recurrence on the five-row strip. The archive separately identifies minimum order, uniform row count and infinite-volume follow-ups.",
+          "source_statement": "A229641 names canonical five-row three-colorings with exactly two mistakes and records the order-thirty recurrence as empirical for integer widths above thirty-three."
+        },
+        "dependencies": "The target relies on Mathlib finite arrays, finite filters, the lifted row-major order, and integer coercions. The citation proof uses the pinned HardinA229641Strip.result.",
+        "domains": "Finite five-row arrays have the column set Fin k and color set Fin 3. Their counts are natural numbers and both sides of the recurrence are integers.",
+        "evidence": {
+          "audit_sha256": "33fcd631eea6fd0a98d5397590de2d680ad7f0e39c63e8d28ca40be6daff8fd8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d53459a0f680b4314d00d314dacae97054a05c0f4501c374f64f72dd3f40e6f2"
+        },
+        "nonvacuity": "The first width instance is included explicitly by the natural parameter zero. The finite count is defined at every referenced width, even when a particular filtered set is empty.",
+        "preparer": "site-publication-cb9562371a49a4f4eed56741aada221bd36d8d28",
+        "reviewer": "site-review-GsA1GirfKonAS3xKqr23pr_FKmjrQ_gzGHa4hoaVx_8",
+        "source_sha256": "0ac41667e8570465f5e96c032cc9dce62cb501ced67deaa126964a50bff4c3ba",
+        "target_digest": "3452e9fd9d09e897231d5b5f2ed252efcb4e2b99499e70e795852267db2bba11"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "cb9562371a49a4f4eed56741aada221bd36d8d28",
         "sha256": "0ac41667e8570465f5e96c032cc9dce62cb501ced67deaa126964a50bff4c3ba"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3452e9fd9d09e897231d5b5f2ed252efcb4e2b99499e70e795852267db2bba11"
     }
   }

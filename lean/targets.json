@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-123655-FBCC-hardin-a229641-two-defect-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ count the row-major canonical colorings of a $5\\times n$ array over $\\{0,1,2\\}$ with exactly two monochromatic bonds of the types specified below.\n\nDoes the following recurrence from OEIS A229641 hold over $\\mathbb{Z}$ for every integer $n\\ge 34$?\n\n$$a(n)=\\sum_{j=1}^{30} c_j\\,a(n-j).$$\n\nThe coefficients in increasing lag order are given by\n\n$$\n\\begin{aligned}\n(c_1,\\ldots,c_{30})=\\bigl(&18, -15, -1191, 3468, 31983, \\\\\n&-108707, -424479, 1614489, 2851598, -13478352, \\\\\n&-7797810, 66347438, -12632640, -190067859, 147888798, \\\\\n&287096430, -412178619, -138135927, 522690894, -168525432, \\\\\n&-273411640, 227616084, 9610272, -73617984, 21460464, \\\\\n&7359984, -4611168, 186624, 279936, -46656\\bigr).\n\\end{aligned}\n$$",
+          "title": "Hardin’s order-30 recurrence for five-row two-defect three-colorings (OEIS A229641)",
+          "value": "The recurrence determines all counts from width $34$ onward from the counts at widths $4$ through $33$."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 为 $5\\times n$ 数组的规范着色数。颜色取自 $\\{0,1,2\\}$，按行优先顺序规范编号，并且在下述邻接关系中恰有两条同色边。\n\n对于每个整数 $n\\ge 34$，OEIS A229641 给出的下列递推式是否在 $\\mathbb{Z}$ 中成立？\n\n$$a(n)=\\sum_{j=1}^{30} c_j\\,a(n-j).$$\n\n系数按滞后量从小到大排列如下。\n\n$$\n\\begin{aligned}\n(c_1,\\ldots,c_{30})=\\bigl(&18, -15, -1191, 3468, 31983, \\\\\n&-108707, -424479, 1614489, 2851598, -13478352, \\\\\n&-7797810, 66347438, -12632640, -190067859, 147888798, \\\\\n&287096430, -412178619, -138135927, 522690894, -168525432, \\\\\n&-273411640, 227616084, 9610272, -73617984, 21460464, \\\\\n&7359984, -4611168, 186624, 279936, -46656\\bigr).\n\\end{aligned}\n$$",
+          "title": "Hardin 的五行三色条带双缺陷计数三十阶递推猜想（OEIS A229641）",
+          "value": "已知宽度 $4$ 至 $33$ 的计数后，该递推式确定所有宽度至少为 $34$ 的计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "A229641 (bibkey hardin2013a229641), FORMULA, the line starting “Empirical: a(n) = 18*a(n-1)” and ending “for n > 33.” The sequence heading and OFFSET (1,2) give the counting rule and indexing.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin recorded the recurrence as empirical in OEIS A229641. The cited TrureTuring theorem proves the stated recurrence for the literal canonical count at every width at least 34.",
+        "revision": "cb9562371a49a4f4eed56741aada221bd36d8d28",
+        "sha256": "0ac41667e8570465f5e96c032cc9dce62cb501ced67deaa126964a50bff4c3ba"
+      },
+      "state": "preparing",
+      "target_digest": "3452e9fd9d09e897231d5b5f2ed252efcb4e2b99499e70e795852267db2bba11"
+    }
+  }
 }

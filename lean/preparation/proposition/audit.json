@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Finite row and column indices include only existing cells. At width one the set of bonds is empty, so the count is zero.",
+      "clause": "literal-count",
+      "conclusion": "The cardinality defining a is exactly the number of qualifying arrays, as specified by the OEIS heading.",
+      "definitions": "The finite-universe filter forms precisely the arrays satisfying the conjunction of the canonical predicate and defect count equal to two.",
+      "dependencies": "The filter uses the local HDA bond sets and canonical predicate. The cardinality requires no recurrence or prior result as a hypothesis.",
+      "hypotheses": "The row count is fixed at five, the columns are indexed by the given width, and the allowed colors are Fin 3.",
+      "nonvacuity": "The array universe is explicitly finite and inhabited. Its empty filtered subsets at particular widths still give well-defined counts.",
+      "quantifiers": "For each width the count ranges over every function from row and column indices to one of the three allowed colors.",
+      "scope_and_credit": "The five-row, two-mistake sequence is from the heading of Hardin’s A229641. The one-defect sequence A229538 has a different filter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formulas omit wraparound, same-column edges and any pair crossing a row or column boundary.",
+      "clause": "hda-bonds",
+      "conclusion": "The three unordered pairs are counted once each by the given orientation. In the diagonal cases the first endpoint lies in the earlier row.",
+      "definitions": "horiz is the filter for a one-column step to the right. betw is the filter for a step of one column in either direction between consecutive rows.",
+      "dependencies": "The concrete horizontal and inter-row filters supply the H and V arguments of the local defects definition.",
+      "hypotheses": "Both endpoint columns belong to Fin k. Consecutive rows occur only through the row list, so their endpoints also lie in the strip.",
+      "nonvacuity": "Width two already contains horizontal and both diagonal directions. Width one has no such pair.",
+      "quantifiers": "The finite index pairs enumerate the allowable column coordinates at every row or adjacent pair of rows in the count.",
+      "scope_and_credit": "These are the horizontal, diagonal and antidiagonal connections in Hardin’s sequence heading, as spelled out in the pinned archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first row contributes its internal horizontal bonds once and each recursion step adds the next row and their connecting bonds.",
+      "clause": "monochromatic-test",
+      "conclusion": "The natural sum is the number of monochromatic bonds, so the table filter implements exactly two mistakes.",
+      "definitions": "bondDefects filters pairs by equality of endpoint colors. defects and tailDefects sum those cardinalities over rows and consecutive row pairs.",
+      "dependencies": "The defect calculation uses finite bond filters and row recursion on List.ofFn of the array.",
+      "hypotheses": "A bond contributes one exactly when its two endpoint colors agree. The containing table predicate requires the sum to equal two.",
+      "nonvacuity": "For instance, the OEIS width-three examples contain two equal-color bonds under this equality test.",
+      "quantifiers": "Within each fixed strip coloring, the finite filter tests every bond supplied by the two bond sets once.",
+      "scope_and_credit": "The pinned Hardin archive defines a mistake as a bond whose endpoints share a color. The positive recurrence for these counts is a separate result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell in a nonempty array has color zero. The predicate allows colors to be absent if all colors that occur meet the first-occurrence rule.",
+      "clause": "row-major-canonical",
+      "conclusion": "The predicate orders the first occurrences of the colors used, giving exactly the canonical labelings meant by the heading.",
+      "definitions": "Canonical expresses the smaller-color rule directly. The lift by finProdFinEquiv orders coordinate pairs by row times width plus column.",
+      "dependencies": "The table uses the displayed decidable instance of Canonical at the lifted order on Fin n × Fin k.",
+      "hypotheses": "The array colors lie in Fin 3. Earlier cells use the strict row-major order with rows scanned from top to bottom and columns from left to right.",
+      "nonvacuity": "The first-occurrence requirement has witnesses in each width-three array exhibited by the original OEIS entry.",
+      "quantifiers": "For every cell and every color strictly smaller than its value, there must exist a strictly earlier cell with that smaller color.",
+      "scope_and_credit": "The count respects Hardin’s original row-major order even though the cited TrureTuring proof uses a column sweep for its transfer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first recurrence instance the lags require widths thirty-three through four, so the auxiliary value at zero is never used.",
+      "clause": "sequence-offset",
+      "conclusion": "The natural-width count used in the recurrence agrees at all referenced indices with the positive-width OEIS count.",
+      "definitions": "The five-row counting function naturally extends to any natural width. The original sequence is its restriction to widths at least one.",
+      "dependencies": "The offset is supplied by OEIS. The fixed n + 34 target and its thirty lags respect that offset without any indexing conversion inside the count.",
+      "hypotheses": "The OFFSET entry is 1,2 and its first component fixes width one as the initial index.",
+      "nonvacuity": "Width one is a well-defined five-cell strip. The range of recurrence instances begins separately at width thirty-four.",
+      "quantifiers": "The sequence uses all positive integral widths starting at one. The asserted recurrence ranges over the tail from width thirty-four.",
+      "scope_and_credit": "The width-one offset comes from A229641. It gives indexing information for the literal sequence rather than a further recurrence hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the left width is thirty-four, the first lag is width thirty-three, and the last lag is width four.",
+      "clause": "universal-integer-identity",
+      "conclusion": "The proposition asserts equality of the current count and the specified signed linear combination of the thirty earlier counts.",
+      "definitions": "The identity uses the literal count a at the current width and at the previous thirty widths, with all counts cast to integers.",
+      "dependencies": "The identity uses the frozen counting function and integer coercions. The registered upstream result has this same statement and proves it.",
+      "hypotheses": "The bound n ≥ 34 is equivalent to the OEIS condition n greater than thirty-three. There are no extra width or color hypotheses.",
+      "nonvacuity": "The universal statement has the concrete first instance at width thirty-four, with all its count arguments in the source sequence.",
+      "quantifiers": "Every integral width at least thirty-four has exactly one representation as t + 34 for a natural t.",
+      "scope_and_credit": "Hardin recorded the recurrence as empirical in OEIS. TrureTuring proves the positive identity for the complete quantified range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the first and last coefficients multiply counts at widths thirty-three and four respectively.",
+      "clause": "signed-lag-coefficients",
+      "conclusion": "All thirty signed coefficients agree with OEIS FORMULA and appear in the expanded equality, from positive 18 to negative 46656.",
+      "definitions": "The tuple is ordered by increasing lag, with lag j corresponding to a (t + 34 − j) in the mathematical reading of the expanded Lean equation.",
+      "dependencies": "The Lean expansion has no supplementary coefficient assumptions. Every signed lag agrees with the fixed upstream result declaration.",
+      "hypotheses": "Coefficients and arithmetic lie in the integers, including all negative coefficients. No summand is lost through natural subtraction.",
+      "nonvacuity": "The tuple explicitly specifies a finite coefficient for every lag. The nonzero last coefficient makes this an order-thirty displayed recurrence.",
+      "quantifiers": "Each one of the thirty fixed coefficients is assigned to the lag with its one-based index j at every claimed width.",
+      "scope_and_credit": "This clause records Hardin’s displayed recurrence. The minimum possible eventual order is a separately stated question in the archive.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d53459a0f680b4314d00d314dacae97054a05c0f4501c374f64f72dd3f40e6f2",
+  "repository": "lean4human/L4H-20261210-123655-FBCC-hardin-a229641-two-defect-recurrence",
+  "reviewer_operation": "site-review-GsA1GirfKonAS3xKqr23pr_FKmjrQ_gzGHa4hoaVx_8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "A229641 supplies the five-row finite strip, the three allowed colors, row-major color introduction, exactly two HDA mistakes, the width offset, and all thirty signed terms for widths above 33. The frozen statement and target cover each of these. The seven width-three examples agree with the bond and canonical conventions. The one-defect companion and the archive follow-ups ask separate questions. The original entry records empirical evidence and the pinned TrureTuring declaration proves this complete positive proposition.",
+  "source_digest": "0ac41667e8570465f5e96c032cc9dce62cb501ced67deaa126964a50bff4c3ba",
+  "target_id": "proposition"
+}
